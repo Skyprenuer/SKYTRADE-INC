@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYTRADE MF PRO — Pair Arbitrage System</title>
+<meta name="description" content="EA Pair Arbitrage dengan Z-Score Auto Mode, Telegram Notifikasi, dan manajemen risiko. Uji sendiri, hasil nyata.">
+<style>
+  :root{
+    --bg:#0a0e1a; --bg2:#0f1424; --card:#141b2e; --line:#1f2a44;
+    --gold:#ffd700; --gold2:#ffcf4d; --cyan:#22d3ee; --pink:#f472b6;
+    --txt:#e7ecf5; --dim:#9aa6bf; --red:#ff5f6d; --green:#34d399;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+  .brand small{color:var(--dim);font-weight:600;font-size:11px;letter-spacing:2px}
+  .links{display:flex;gap:26px}
+  .links a{color:var(--dim);font-size:14px;transition:.2s}
+  .links a:hover{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1400;font-weight:700;
+       padding:11px 20px;border-radius:10px;transition:.25s;border:1px solid var(--gold)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,215,0,.25)}
+  .btn.ghost{background:transparent;color:var(--gold)}
+
+  /* HERO */
+  .hero{position:relative;padding:90px 0 70px;text-align:center;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;left:-10%;right:-10%;height:2px;
+     background:linear-gradient(90deg,transparent,var(--cyan),transparent);filter:blur(.5px);opacity:.7}
+  .hero::before{top:60px;transform:rotate(-3deg)}
+  .hero::after{bottom:90px;background:linear-gradient(90deg,transparent,var(--pink),transparent);transform:rotate(2deg)}
+  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;
+     letter-spacing:1px;padding:6px 14px;border-radius:999px;margin-bottom:22px;background:rgba(255,215,0,.08)}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.1;font-weight:900}
+  h1 .hl{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--dim);font-size:clamp(16px,2.2vw,19px);max-width:720px;margin:18px auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .trust{margin-top:34px;color:var(--dim);font-size:13px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+  .trust b{color:var(--green)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+  .stat .n{font-size:30px;font-weight:900;color:var(--gold)}
+  .stat .l{color:var(--dim);font-size:13px}
+
+  /* SECTION */
+  section{padding:64px 0}
+  .head{text-align:center;margin-bottom:42px}
+  .head h2{font-size:clamp(26px,4vw,38px);font-weight:900}
+  .head p{color:var(--dim);max-width:640px;margin:10px auto 0}
+
+  /* FEATURES */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.25s}
+  .f:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+     background:rgba(255,215,0,.12);margin-bottom:14px}
+  .f h3{font-size:18px;margin-bottom:8px}
+  .f p{color:var(--dim);font-size:14px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .s{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px}
+  .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+     background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;margin-bottom:14px}
+
+  /* PRICING */
+  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 24px;text-align:center;
+     position:relative;display:flex;flex-direction:column;transition:.25s}
+  .p:hover{transform:translateY(-5px);border-color:var(--gold)}
+  .p .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--gold2));
+     color:#1a1400;font-size:11px;font-weight:800;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .p h3{font-size:16px;color:var(--dim);font-weight:700;letter-spacing:1px}
+  .p .amt{font-size:40px;font-weight:900;color:var(--txt);margin:14px 0 2px}
+  .p .amt small{font-size:15px;color:var(--dim);font-weight:600}
+  .p .per{color:var(--dim);font-size:13px;margin-bottom:18px}
+  .p ul{list-style:none;text-align:left;margin:0 auto 22px;max-width:210px}
+  .p li{font-size:13.5px;color:var(--dim);padding:6px 0;border-bottom:1px dashed var(--line)}
+  .p li::before{content:"✓ ";color:var(--green);font-weight:800}
+  .p .btn{width:100%;justify-content:center;margin-top:auto}
+  .p.feat{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,215,0,.07),var(--card));box-shadow:0 18px 50px rgba(255,215,0,.12)}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .q b{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;cursor:pointer;font-size:15px}
+  .q b span{color:var(--gold);font-size:22px;transition:.3s}
+  .q .a{max-height:0;overflow:hidden;transition:.3s;color:var(--dim);font-size:14px;padding:0 20px}
+  .q.open .a{max-height:240px;padding:0 20px 18px}
+  .q.open b span{transform:rotate(45deg)}
+
+  /* CTA */
+  .final{text-align:center;background:radial-gradient(600px 240px at 50% 0,rgba(255,215,0,.12),transparent);border-radius:20px;padding:54px 24px;border:1px solid var(--line)}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:34px 0 22px;text-align:center;color:var(--dim);font-size:13px}
+  .disc{max-width:760px;margin:14px auto 0;background:rgba(255,95,109,.08);border:1px solid rgba(255,95,109,.3);
+     border-radius:10px;padding:14px;font-size:12px;color:var(--red)}
+
+  /* FLOAT WA */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;font-weight:700;
+     padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(37,211,102,.4);display:flex;gap:8px;align-items:center}
+
+  @media(max-width:900px){.grid,.steps,.price-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.links{display:none}.grid,.steps,.price-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav">
+    <div class="brand">◆ SKYTRADE <small>MF&nbsp;PRO</small></div>
+    <div class="links">
+      <a href="#fitur">Fitur</a>
+      <a href="#cara">Cara Kerja</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" href="https://wa.me/6281252687977">💬 Order via WA</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">⚡ PASANGAN ARBITRASE OTOMATIS</span>
+    <h1>Trading Pair yang <span class="hl">Terukur</span>,<br>Bukan Tebakan.</h1>
+    <p class="sub">SKYTRADE MF PRO memonitor korelasi dua instrumen (Futures vs Metals), membuka posisi hedging otomatis, dan menutupnya saat TP/SL tercapai — lengkap dengan notifikasi Telegram real-time. <b>Saya uji sendiri, hasilnya nyata.</b></p>
+    <div class="cta">
+      <a class="btn" href="#harga">👉 Lihat Harga Lisensi</a>
+      <a class="btn ghost" href="https://wa.me/6281252687977">Konsultasi Gratis</a>
+    </div>
+    <div class="trust">
+      <span>✓ <b>Forward-tested</b> sendiri</span>
+      <span>✓ Lisensi <b>per akun</b></span>
+      <span>✓ Notifikasi <b>Telegram</b></span>
+      <span>✓ Dukungan <b>WA 24/7</b></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">2</div><div class="l">Pair Terkorelasi</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Layer Maks</div></div>
+      <div class="stat"><div class="n">24/7</div><div class="l">Jalan di VPS</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Otomatis</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="fitur">
+  <div class="wrap">
+    <div class="head"><h2>Kenapa EA Ini Berbeda?</h2><p>Bukan EA "tebak arah". Ini sistem arbitrase statistik dengan manajemen risiko ketat.</p></div>
+    <div class="grid">
+      <div class="f"><div class="ic">📊</div><h3>Z-Score Auto Mode</h3><p>Deteksi divergensi korelasi secara otomatis. Masuk saat spread melebar, keluar saat mean-reversion.</p></div>
+      <div class="f"><div class="ic">🛡️</div><h3>Hedging Terukur</h3><p>Buka posisi berlawanan di dua pair dengan lot seimbang. Risiko terkendali, bukan all-in.</p></div>
+      <div class="f"><div class="ic">🔔</div><h3>Telegram Notifikasi</h3><p>Setiap entry, layer, TP/SL, dan close dikirim ke HP-mu. Pantau dari mana saja.</p></div>
+      <div class="f"><div class="ic">📈</div><h3>Layering Otomatis</h3><p>Tambah posisi bertahap saat floating loss, rata-rata harga, percepat balik modal.</p></div>
+      <div class="f"><div class="ic">⏱️</div><h3>Jadwal & Pengaman</h3><p>Batasi jam trading, max entri/hari, cooldown, filter spread. Proteksi dari overtrade.</p></div>
+      <div class="f"><div class="ic">🖥️</div><h3>Dashboard Real-Time</h3><p>Balance, equity, P/L, layer, status lisensi — semua padat dalam satu panel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="wrap">
+    <div class="head"><h2>3 Langkah Mulai</h2><p>Semudah memasang file .ex5 ke chart.</p></div>
+    <div class="steps">
+      <div class="s"><div class="num">1</div><h3>Order & Lisensi</h3><p>Chat WA, dapat kode lisensi + file EA.</p></div>
+      <div class="s"><div class="num">2</div><h3>Pasang di MT5</h3><p>Drag ke chart, isi lisensi & Telegram (opsional).</p></div>
+      <div class="s"><div class="num">3</div><h3>Aktifkan Auto</h3><p>Klik AUTO MODE ON. EA kerja, notif masuk HP.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <div class="head"><h2>Harga Lisensi</h2><p>Bayar sekali, aktif per nomor akun MT5-mu. Tidak ada biaya bulanan tersembunyi.</p></div>
+    <div class="price-grid">
+      <!-- EDIT harga 1 & 3 bulan di bawah sesuai kebijakanmu -->
+      <div class="p">
+        <h3>1 BULAN</h3>
+        <div class="amt">$40<small></small></div>
+        <div class="per">Uji coba 30 hari</div>
+        <ul><li>1 akun MT5</li><li>Semua fitur</li><li>Notifikasi Telegram</li><li>Dukungan WA</li></ul>
+        <a class="btn ghost" href="https://wa.me/6281252687977?text=Saya%20mau%20lisensi%201%20Bulan">Ambil</a>
+      </div>
+      <div class="p">
+        <h3>3 BULAN</h3>
+        <div class="amt">$90<small></small></div>
+        <div class="per">Lebih hemat</div>
+        <ul><li>1 akun MT5</li><li>Semua fitur</li><li>Notifikasi Telegram</li><li>Dukungan WA</li></ul>
+        <a class="btn ghost" href="https://wa.me/6281252687977?text=Saya%20mau%20lisensi%203%20Bulan">Ambil</a>
+      </div>
+      <div class="p feat">
+        <span class="tag">🔥 PALING LARIS</span>
+        <h3>1 TAHUN</h3>
+        <div class="amt">$100<small></small></div>
+        <div class="per">≈ $8/bulan</div>
+        <ul><li>1 akun MT5</li><li>Semua fitur</li><li>Update EA gratis</li><li>Prioritas dukungan</li></ul>
+        <a class="btn" href="https://wa.me/6281252687977?text=Saya%20mau%20lisensi%201%20Tahun">Ambil Sekarang</a>
+      </div>
+      <div class="p">
+        <h3>LIFETIME</h3>
+        <div class="amt">$300<small></small></div>
+        <div class="per">Bayar sekali, selamanya</div>
+        <ul><li>1 akun MT5</li><li>Semua fitur</li><li>Update seumur hidup</li><li>Support VIP</li></ul>
+        <a class="btn ghost" href="https://wa.me/6281252687977?text=Saya%20mau%20lisensi%20LIFETIME">Ambil</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--dim);margin-top:22px;font-size:13px">💡 Saran: jalankan di <b>VPS</b> agar EA aktif 24/7. Konsultasi setup VPS gratis via WA.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Pertanyaan Umum</h2></div>
+    <div class="faq">
+      <div class="q"><b>Apakah EA ini menjamin profit? <span>+</span></b><div class="a">Tidak. Ini alat bantu. Trading CFD berisiko tinggi. Selalu uji di akun demo dulu. Saya forward-test sendiri dan tunjukkan hasilnya secara transparan.</div></div>
+      <div class="q"><b>EA jalan kalau MT5 saya tutup? <span>+</span></b><div class="a">Tidak. MT5 harus aktif. Untuk 24/7, sewa VPS. Saya bantu setup-nya.</div></div>
+      <div class="q"><b>Notifikasi Telegram ribet? <span>+</span></b><div class="a">2 menit. Buat bot @BotFather, salin Token & Chat ID, tempel di input EA. Panduan PDF disertakan.</div></div>
+      <div class="q"><b>Lisensi bisa dipindah akun? <span>+</span></b><div class="a">Lisensi terikat per nomor akun. Untuk pindah akun, hubungi WA.</div></div>
+      <div class="q"><b>Broker apa yang cocok? <span>+</span></b><div class="a">Broker dengan Futures (NAS100) & Metals (XAU500) dan akun Hedging. Sebutkan broker-mu, saya cek.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2 style="font-size:clamp(24px,4vw,34px);font-weight:900">Siap Trading dengan <span style="color:var(--gold)">Sistem</span>, Bukan Emosi?</h2>
+      <p style="color:var(--dim);max-width:560px;margin:12px auto 24px">Chat sekarang, dapatkan lisensi + file EA + panduan setup dalam hitungan menit.</p>
+      <a class="btn" href="https://wa.me/6281252687977?text=Saya%20mau%20pesan%20SKYTRADE%20MF%20PRO" style="font-size:16px;padding:14px 28px">💬 Chat WhatsApp Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="justify-content:center">◆ SKYTRADE MF PRO</div>
+    <p>© 2026 SKYTRADE.INC — WA: +62 812-5268-7977 · Telegram: @jab_az</p>
+    <div class="disc">⚠️ DISCLAIMER: Trading CFD melibatkan risiko tinggi dan dapat menyebabkan kehilangan seluruh modal. EA ini adalah alat bantu, bukan jaminan profit. Performa masa lalu tidak menjamin hasil masa depan. Selalu uji di akun demo sebelum dana riil.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6281252687977">💬 Chat</a>
+
+<script>
+  document.querySelectorAll('.q b').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+</script>
+</body>
+</html>
