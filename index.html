@@ -32,8 +32,8 @@
   .btn.ghost{background:transparent;color:var(--gold)}
   .btn-tg{background:var(--tg);color:#fff;border-color:var(--tg)}
   .btn-tg:hover{box-shadow:0 10px 24px rgba(42,171,238,.35)}
+  .btn-sm{padding:6px 12px;font-size:12px}
 
-  /* HERO with animated background */
   .hero{position:relative;padding:90px 0 70px;text-align:center;overflow:hidden;min-height:600px}
   .hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
   .hero-bg canvas{width:100%;height:100%}
@@ -95,17 +95,31 @@
   .p.feat{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,215,0,.08),var(--card));box-shadow:0 18px 50px rgba(255,215,0,.12)}
   .min-eq{text-align:center;margin-top:22px;padding:14px;background:rgba(255,215,0,.06);border:1px dashed var(--gold);border-radius:10px;color:var(--gold);font-size:14px}
 
-  /* KALKULATOR MATA UANG */
+  /* KALKULATOR */
   .calculator{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .calc-box{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:30px}
   .calc-box h3{color:var(--gold);font-size:20px;margin-bottom:8px;text-align:center}
-  .calc-box .subtitle{color:var(--dim);font-size:13px;text-align:center;margin-bottom:24px}
+  .calc-subtitle{color:var(--dim);font-size:13px;text-align:center;margin-bottom:20px}
+  .rate-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;font-size:12px;color:var(--dim)}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .rate-status.error{color:var(--red)}
+  .rate-status.error .live-dot{background:var(--red);animation:none}
+  .rate-status.loading .live-dot{background:var(--gold);animation:pulse .8s infinite}
+
   .calc-input-group{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-  .calc-field{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .calc-field{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative}
   .calc-field label{display:block;color:var(--dim);font-size:12px;margin-bottom:6px;font-weight:600}
   .calc-field input{width:100%;background:transparent;border:none;color:var(--txt);font-size:20px;font-weight:700;outline:none;font-family:inherit}
   .calc-field input:focus{border-bottom:2px solid var(--gold)}
   .calc-field .currency{color:var(--gold);font-size:11px;margin-top:4px}
+  .calc-field .refresh-btn{position:absolute;top:10px;right:10px;background:transparent;border:1px solid var(--line);color:var(--dim);
+     width:28px;height:28px;border-radius:6px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .calc-field .refresh-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .calc-field .refresh-btn.spinning svg{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .calc-field .last-update{font-size:10px;color:var(--dim);margin-top:4px;font-style:italic}
+
   .calc-result{background:rgba(255,215,0,.05);border:1px dashed var(--gold);border-radius:10px;padding:16px;text-align:center}
   .calc-result .label{color:var(--dim);font-size:12px;margin-bottom:8px}
   .calc-result .amount{font-size:24px;font-weight:900;color:var(--gold)}
@@ -326,13 +340,18 @@
   </div>
 </section>
 
-<!-- KALKULATOR MATA UANG -->
+<!-- KALKULATOR LIVE RATE -->
 <section id="kalkulator" class="calculator">
   <div class="wrap">
     <div class="head"><h2>💱 Kalkulator Mata Uang</h2><p>Hitung berapa yang harus kamu bayar dalam mata uang lokal (IDR / MYR).</p></div>
     <div class="calc-box">
       <h3>Konversi Harga Lisensi</h3>
-      <p class="subtitle">Rate update: 29 Nov 2026 · Rate bisa berubah sesuai pasar</p>
+      <p class="calc-subtitle">Rate otomatis dari pasar global · Update real-time</p>
+
+      <div class="rate-status loading" id="rateStatus">
+        <span class="live-dot"></span>
+        <span id="rateStatusText">Mengambil rate pasar...</span>
+      </div>
 
       <div class="calc-input-group">
         <div class="calc-field">
@@ -341,29 +360,31 @@
           <div class="currency">🇺🇸 USD (Dolar AS)</div>
         </div>
         <div class="calc-field">
-          <label>Rate USD → IDR</label>
-          <input type="number" id="idrRate" value="16500" min="0" step="100">
-          <div class="currency">🇮🇩 1 USD = Rp 16.500</div>
+          <label>Rate USD → IDR <button class="refresh-btn" id="refreshIdr" title="Refresh rate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></button></label>
+          <input type="number" id="idrRate" value="16500" min="0" step="1">
+          <div class="currency">🇮🇩 1 USD = Rp <span id="idrRateLabel">16.500</span></div>
+          <div class="last-update" id="idrLastUpdate">-</div>
         </div>
       </div>
 
       <div class="calc-input-group">
         <div class="calc-field">
-          <label>Rate USD → MYR</label>
+          <label>Rate USD → MYR <button class="refresh-btn" id="refreshMyr" title="Refresh rate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></button></label>
           <input type="number" id="myrRate" value="4.75" min="0" step="0.01">
-          <div class="currency">🇲🇾 1 USD = RM 4.75</div>
+          <div class="currency">🇲🇾 1 USD = RM <span id="myrRateLabel">4.75</span></div>
+          <div class="last-update" id="myrLastUpdate">-</div>
         </div>
         <div class="calc-field" style="background:rgba(255,215,0,.05)">
           <label>Total yang Harus Dibayar</label>
-          <div id="calcResult" style="font-size:14px;color:var(--txt);margin-top:8px">
-            <div style="margin-bottom:6px">🇮🇩 <b style="color:var(--gold)" id="idrResult">Rp 825.000</b></div>
-            <div>🇲🇾 <b style="color:var(--gold)" id="myrResult">RM 237.50</b></div>
+          <div style="font-size:14px;color:var(--txt);margin-top:8px">
+            <div style="margin-bottom:8px">🇮🇩 <b style="color:var(--gold);font-size:22px" id="idrResult">Rp 825.000</b></div>
+            <div>🇲🇾 <b style="color:var(--gold);font-size:22px" id="myrResult">RM 237.50</b></div>
           </div>
         </div>
       </div>
 
       <div class="calc-note">
-        💡 Rate bersifat indikatif. Konfirmasi nominal final ke admin sebelum transfer.
+        💡 Rate diambil otomatis dari pasar. Kamu tetap bisa edit manual jika perlu. Konfirmasi nominal final ke admin sebelum transfer.
       </div>
     </div>
   </div>
@@ -581,16 +602,12 @@
       const isGreen = c.close < c.open;
       const color = isGreen ? 'rgba(52, 211, 153, 0.6)' : 'rgba(255, 95, 109, 0.6)';
       const wickColor = isGreen ? 'rgba(52, 211, 153, 0.4)' : 'rgba(255, 95, 109, 0.4)';
-
-      // Wick
       ctx.strokeStyle = wickColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(c.x + c.width / 2, c.high);
       ctx.lineTo(c.x + c.width / 2, c.low);
       ctx.stroke();
-
-      // Body
       ctx.fillStyle = color;
       const bodyTop = Math.min(c.open, c.close);
       const bodyHeight = Math.abs(c.close - c.open) || 1;
@@ -616,8 +633,6 @@
     drawGrid();
     drawCandles();
     drawParticles();
-
-    // Geser candle ke kiri
     candles.forEach(c => c.x -= 0.3);
     if (candles[0] && candles[0].x + candles[0].width < 0) {
       candles.shift();
@@ -629,7 +644,6 @@
       const low = Math.min(open, close) + Math.random() * 20;
       candles.push({ x: last.x + last.width + 6, open, close, high, low, width: 12 });
     }
-
     requestAnimationFrame(animate);
   }
 
@@ -637,7 +651,7 @@
   resize(); initCandles(); initParticles();
   animate();
 
-  // ===== COUNTER ANIMATION =====
+  // ===== COUNTER =====
   const counters = document.querySelectorAll('.stat .n[data-target]');
   counters.forEach(counter => {
     const target = +counter.getAttribute('data-target');
@@ -655,22 +669,30 @@
     update();
   });
 
-  // ===== FAQ TOGGLE =====
+  // ===== FAQ =====
   document.querySelectorAll('.q b').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
 
-  // ===== KALKULATOR MATA UANG =====
+  // ===== LIVE EXCHANGE RATE =====
   const usdInput = document.getElementById('usdInput');
   const idrRate = document.getElementById('idrRate');
   const myrRate = document.getElementById('myrRate');
   const idrResult = document.getElementById('idrResult');
   const myrResult = document.getElementById('myrResult');
+  const idrRateLabel = document.getElementById('idrRateLabel');
+  const myrRateLabel = document.getElementById('myrRateLabel');
+  const idrLastUpdate = document.getElementById('idrLastUpdate');
+  const myrLastUpdate = document.getElementById('myrLastUpdate');
+  const rateStatus = document.getElementById('rateStatus');
+  const rateStatusText = document.getElementById('rateStatusText');
+  const refreshIdr = document.getElementById('refreshIdr');
+  const refreshMyr = document.getElementById('refreshMyr');
 
-  function formatIDR(n) {
-    return 'Rp ' + Math.round(n).toLocaleString('id-ID');
-  }
-  function formatMYR(n) {
-    return 'RM ' + n.toFixed(2);
-  }
+  const FALLBACK = { IDR: 16500, MYR: 4.75 };
+  let liveRates = { ...FALLBACK };
+
+  function formatIDR(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+  function formatMYR(n) { return 'RM ' + n.toFixed(2); }
+  function formatNumber(n, decimals) { return n.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); }
 
   function updateCalc() {
     const usd = parseFloat(usdInput.value) || 0;
@@ -680,12 +702,105 @@
     myrResult.innerText = formatMYR(usd * myr);
   }
 
-  usdInput.addEventListener('input', updateCalc);
-  idrRate.addEventListener('input', updateCalc);
-  myrRate.addEventListener('input', updateCalc);
-  updateCalc();
+  function setRateStatus(state, msg) {
+    rateStatus.className = 'rate-status ' + state;
+    rateStatusText.innerText = msg;
+  }
 
-  // ===== FLOATING CHAT NOTIFICATION =====
+  async function fetchRates() {
+    setRateStatus('loading', 'Mengambil rate pasar...');
+    try {
+      const res = await fetch('https://open.er-api.com/v6/latest/USD');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (data.result !== 'success') throw new Error('API error');
+
+      const newIdr = data.rates.IDR;
+      const newMyr = data.rates.MYR;
+
+      if (newIdr && newMyr) {
+        liveRates = { IDR: newIdr, MYR: newMyr };
+        idrRate.value = newIdr;
+        myrRate.value = newMyr;
+        idrRateLabel.innerText = formatNumber(newIdr, 0);
+        myrRateLabel.innerText = formatNumber(newMyr, 2);
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+        idrLastUpdate.innerText = '🕐 Update: ' + dateStr + ' ' + timeStr + ' WIB';
+        myrLastUpdate.innerText = '🕐 Update: ' + dateStr + ' ' + timeStr + ' WIB';
+
+        setRateStatus('live', '● LIVE · Rate pasar real-time');
+
+        // Simpan ke localStorage biar cepat next load
+        try {
+          localStorage.setItem('skytrade_rates', JSON.stringify({
+            IDR: newIdr, MYR: newMyr,
+            time: now.toISOString()
+          }));
+        } catch(e) {}
+
+        updateCalc();
+      } else {
+        throw new Error('Rate tidak valid');
+      }
+    } catch (err) {
+      console.warn('Gagal fetch rate:', err);
+      // Coba pakai cache localStorage
+      try {
+        const cached = JSON.parse(localStorage.getItem('skytrade_rates'));
+        if (cached && cached.IDR && cached.MYR) {
+          const cacheTime = new Date(cached.time);
+          const hoursAgo = (Date.now() - cacheTime.getTime()) / 3600000;
+          if (hoursAgo < 24) {
+            liveRates = { IDR: cached.IDR, MYR: cached.MYR };
+            idrRate.value = cached.IDR;
+            myrRate.value = cached.MYR;
+            idrRateLabel.innerText = formatNumber(cached.IDR, 0);
+            myrRateLabel.innerText = formatNumber(cached.MYR, 2);
+            const timeStr = cacheTime.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            idrLastUpdate.innerText = '⚠️ Cache: ' + timeStr + ' (API gagal)';
+            myrLastUpdate.innerText = '⚠️ Cache: ' + timeStr + ' (API gagal)';
+            setRateStatus('error', '⚠️ Rate dari cache · API tidak tersedia');
+            updateCalc();
+            return;
+          }
+        }
+      } catch(e2) {}
+
+      // Fallback ke default
+      idrRate.value = FALLBACK.IDR;
+      myrRate.value = FALLBACK.MYR;
+      idrRateLabel.innerText = formatNumber(FALLBACK.IDR, 0);
+      myrRateLabel.innerText = formatNumber(FALLBACK.MYR, 2);
+      idrLastUpdate.innerText = '⚠️ Rate default (API gagal)';
+      myrLastUpdate.innerText = '⚠️ Rate default (API gagal)';
+      setRateStatus('error', '⚠️ Gagal ambil rate · Pakai rate default');
+      updateCalc();
+    }
+  }
+
+  // Event listeners
+  usdInput.addEventListener('input', updateCalc);
+  idrRate.addEventListener('input', () => { idrRateLabel.innerText = formatNumber(parseFloat(idrRate.value)||0, 0); updateCalc(); });
+  myrRate.addEventListener('input', () => { myrRateLabel.innerText = formatNumber(parseFloat(myrRate.value)||0, 2); updateCalc(); });
+
+  refreshIdr.addEventListener('click', () => {
+    refreshIdr.classList.add('spinning');
+    fetchRates().finally(() => setTimeout(() => refreshIdr.classList.remove('spinning'), 800));
+  });
+  refreshMyr.addEventListener('click', () => {
+    refreshMyr.classList.add('spinning');
+    fetchRates().finally(() => setTimeout(() => refreshMyr.classList.remove('spinning'), 800));
+  });
+
+  // Auto-fetch saat load
+  fetchRates();
+  // Auto-refresh setiap 5 menit
+  setInterval(fetchRates, 5 * 60 * 1000);
+
+  // ===== FLOATING CHAT =====
   const notifications = [
     { name: 'Dian F.', pkg: '3 Bulan', avatar: 'D' },
     { name: 'Wahyu Excav', pkg: '1 Tahun', avatar: 'W' },
