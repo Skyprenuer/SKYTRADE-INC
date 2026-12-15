@@ -4,60 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SKYTRADE — Pair Arbitrage System | EA GRATIS via IB TradingPro</title>
-<meta name="description" content="Dapatkan SKYTRADE Pair Arbitrage EA GRATIS dengan daftar lewat IB TradingPro. Modal minimal $50, profit konsisten 2-5% per sesi.">
+<meta name="description" content="Dapatkan SKYTRADE Pair Arbitrage EA GRATIS dengan daftar lewat IB TradingPro. Kode IB 102425, modal minimal $50, profit konsisten 2-5% per sesi.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
 :root{
-  --bg:#0A1628;
-  --bg2:#0F1E35;
-  --card:#142238;
-  --gold:#FFD700;
-  --cyan:#00F0FF;
-  --green:#2ECC71;
-  --red:#FF5A5A;
-  --text:#E8F0FF;
-  --muted:#8A9BB8;
-  --border:rgba(255,215,0,0.25);
+  --bg:#0A1628;--bg2:#0F1E35;--card:#142238;
+  --gold:#FFD700;--cyan:#00F0FF;--green:#2ECC71;--red:#FF5A5A;
+  --text:#E8F0FF;--muted:#8A9BB8;--border:rgba(255,215,0,0.25);
 }
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
-/* NAV */
 nav{position:sticky;top:0;background:rgba(10,22,40,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:100;padding:14px 0}
 nav .container{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:1px}
 .logo span{color:var(--cyan)}
 .nav-cta{background:var(--gold);color:#000;padding:8px 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:14px;transition:.2s}
 .nav-cta:hover{background:#fff;transform:translateY(-1px)}
-/* HERO */
 .hero{text-align:center;padding:70px 20px 50px;background:radial-gradient(ellipse at top,rgba(0,240,255,0.08),transparent 60%)}
 .hero .tag{display:inline-block;background:rgba(255,215,0,0.12);color:var(--gold);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px;border:1px solid var(--border)}
 .hero h1{font-size:clamp(32px,6vw,58px);font-weight:900;line-height:1.15;margin-bottom:18px}
 .hero h1 .grad{background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{font-size:clamp(15px,2.2vw,18px);color:var(--muted);max-width:680px;margin:0 auto 32px}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{padding:14px 30px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn{padding:14px 30px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .btn-primary{background:var(--gold);color:#000;box-shadow:0 8px 30px rgba(255,215,0,0.25)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,215,0,0.35)}
-.btn-outline{border:2px solid var(--cyan);color:var(--cyan)}
+.btn-outline{border:2px solid var(--cyan);color:var(--cyan);background:transparent}
 .btn-outline:hover{background:var(--cyan);color:#000}
 .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:50px;flex-wrap:wrap}
 .hero-stats .stat{text-align:center}
 .hero-stats .num{font-size:28px;font-weight:900;color:var(--gold)}
 .hero-stats .lbl{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-/* SECTION */
 section{padding:70px 0}
 .sec-head{text-align:center;margin-bottom:45px}
 .sec-head .kicker{color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .sec-head h2{font-size:clamp(26px,4.5vw,40px);font-weight:800;margin-top:8px}
 .sec-head p{color:var(--muted);max-width:620px;margin:12px auto 0}
-/* IB HIGHLIGHT */
 .ib-box{background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(0,240,255,0.05));border:2px solid var(--gold);border-radius:18px;padding:40px;text-align:center;position:relative;overflow:hidden}
-.ib-box::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,215,0,0.1),transparent 60%);animation:pulse 4s infinite}
-@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.ib-box::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,215,0,0.1),transparent 60%);animation:pulse 4s infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
 .ib-box .badge{display:inline-block;background:var(--green);color:#000;padding:6px 18px;border-radius:20px;font-weight:800;font-size:13px;margin-bottom:16px;position:relative}
 .ib-box h3{font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:10px;position:relative}
 .ib-box h3 .free{color:var(--gold)}
-.ib-box > p{color:var(--muted);max-width:600px;margin:0 auto 30px;position:relative}
+.ib-box>p{color:var(--muted);max-width:600px;margin:0 auto 30px;position:relative}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:30px;position:relative}
 .step{background:rgba(10,22,40,0.7);border:1px solid var(--border);border-radius:12px;padding:22px;text-align:left}
 .step .n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--gold);color:#000;border-radius:50%;font-weight:800;margin-bottom:12px}
@@ -70,7 +60,6 @@ section{padding:70px 0}
 .ib-code .copy:hover{background:var(--gold);color:#000}
 .ib-note{font-size:13px;color:var(--muted);margin-top:14px;position:relative}
 .ib-note strong{color:var(--red)}
-/* PRICING */
 .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 .price-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;position:relative;transition:.3s}
 .price-card:hover{transform:translateY(-6px);border-color:var(--gold)}
@@ -83,26 +72,22 @@ section{padding:70px 0}
 .price-card ul{list-style:none;margin:18px 0;text-align:left}
 .price-card ul li{padding:7px 0;font-size:14px;color:var(--text);border-bottom:1px dashed rgba(255,255,255,0.06)}
 .price-card ul li::before{content:"✓";color:var(--green);font-weight:800;margin-right:10px}
-.price-card .btn{width:100%;justify-content:center;margin-top:18px}
-/* FEATURES */
+.price-card .btn{width:100%;margin-top:18px}
 .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
 .feat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
 .feat .ic{font-size:30px;margin-bottom:12px}
 .feat h4{font-size:17px;margin-bottom:8px;color:var(--gold)}
 .feat p{font-size:14px;color:var(--muted)}
-/* FAQ */
 .faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
 .faq-q{padding:18px 22px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .faq-q::after{content:"+";font-size:24px;color:var(--gold);transition:.3s}
 .faq-item.open .faq-q::after{transform:rotate(45deg)}
 .faq-a{padding:0 22px;max-height:0;overflow:hidden;transition:.4s;color:var(--muted);font-size:14px}
 .faq-item.open .faq-a{padding:0 22px 18px;max-height:400px}
-/* DISCLAIMER */
 .disclaimer{background:rgba(255,90,90,0.08);border:1px solid rgba(255,90,90,0.3);border-radius:12px;padding:24px;font-size:13px;color:var(--muted)}
 .disclaimer strong{color:var(--red)}
-/* FOOTER */
 footer{border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
-footer .social{display:flex;justify-content:center;gap:20px;margin-bottom:16px}
+footer .social{display:flex;justify-content:center;gap:20px;margin-bottom:16px;flex-wrap:wrap}
 footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
 @media(max-width:600px){.hero-stats{gap:24px}.ib-box{padding:28px 18px}.ib-code .code{font-size:26px}}
 </style>
@@ -116,14 +101,13 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
   </div>
 </nav>
 
-<!-- HERO -->
 <header class="hero">
   <div class="container">
     <div class="tag">⚡ Forward-Tested 2+ Tahun</div>
     <h1>Trading Bukan Tebak-tebakan.<br><span class="grad">Ini Matematika.</span></h1>
     <p>SKYTRADE adalah EA Pair Arbitrage yang memanfaatkan selisih harga antara <strong>Futures</strong> dan <strong>Metals</strong>. Bukan sinyal, bukan gambling — tapi probabilitas terukur.</p>
     <div class="hero-btns">
-      <a href="#ib" class="btn btn-primary">🎁 Klaim EA GRATIS</a>
+      <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank" rel="noopener" class="btn btn-primary" onclick="goIB(event)">🎁 Klaim EA GRATIS</a>
       <a href="#pricing" class="btn btn-outline">Lihat Paket</a>
     </div>
     <div class="hero-stats">
@@ -135,7 +119,6 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
   </div>
 </header>
 
-<!-- IB HIGHLIGHT -->
 <section id="ib">
   <div class="container">
     <div class="sec-head">
@@ -150,26 +133,10 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
       <p>Daftar akun TradingPro lewat link resmi kami, masukkan kode IB, dan deposit minimal $50. Kamu otomatis dapat lisensi SKYTRADE aktif selama <strong>30 hari</strong>.</p>
 
       <div class="steps">
-        <div class="step">
-          <div class="n">1</div>
-          <h4>Klik Link Daftar</h4>
-          <p>Buka halaman registrasi TradingPro lewat tombol di bawah.</p>
-        </div>
-        <div class="step">
-          <div class="n">2</div>
-          <h4>Isi Kode IB</h4>
-          <p>Pastikan kode <strong style="color:var(--gold)">102425</strong> terpasang di form.</p>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <h4>Deposit $50</h4>
-          <p>Setor minimal $50 ke akun trading kamu.</p>
-        </div>
-        <div class="step">
-          <div class="n">4</div>
-          <h4>Terima EA</h4>
-          <p>EA + lisensi dikirim via Telegram dalam 1x24 jam.</p>
-        </div>
+        <div class="step"><div class="n">1</div><h4>Klik Link Daftar</h4><p>Buka halaman registrasi TradingPro lewat tombol di bawah.</p></div>
+        <div class="step"><div class="n">2</div><h4>Isi Kode IB</h4><p>Pastikan kode <strong style="color:var(--gold)">102425</strong> terpasang di form.</p></div>
+        <div class="step"><div class="n">3</div><h4>Deposit $50</h4><p>Setor minimal $50 ke akun trading kamu.</p></div>
+        <div class="step"><div class="n">4</div><h4>Terima EA</h4><p>EA + lisensi dikirim via Telegram dalam 1x24 jam.</p></div>
       </div>
 
       <div class="ib-code">
@@ -178,28 +145,21 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
         <button class="copy" onclick="copyIB()">📋 Copy Kode</button>
       </div>
 
-      <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:17px;padding:16px 40px">
-        🚀 Daftar TradingPro Sekarang
-      </a>
+      <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:17px;padding:16px 40px" onclick="goIB(event)">🚀 Daftar TradingPro Sekarang</a>
 
-      <div class="ib-note">
-        ⚠️ <strong>Penting:</strong> Tanpa kode IB <strong>102425</strong>, lisensi EA tidak bisa diproses. Deposit minimal <strong>$50</strong>.
-      </div>
+      <div class="ib-note">⚠️ <strong>Penting:</strong> Tanpa kode IB <strong>102425</strong>, lisensi EA tidak bisa diproses. Deposit minimal <strong>$50</strong>.</div>
     </div>
   </div>
 </section>
 
-<!-- PRICING -->
 <section id="pricing" style="background:var(--bg2)">
   <div class="container">
     <div class="sec-head">
       <div class="kicker">Pilihan Paket</div>
       <h2>Mau Gratis atau Sewa Langsung?</h2>
-      <p>Pilih sesuai kebutuhanmu. Semua paket sudah termasuk update gratis, dashboard, dan support Telegram.</p>
+      <p>Semua paket sudah termasuk update gratis, dashboard, dan support Telegram.</p>
     </div>
-
     <div class="pricing">
-      <!-- IB FREE -->
       <div class="price-card featured">
         <div class="ribbon">PALING HEMAT</div>
         <div class="name">Via IB TradingPro</div>
@@ -211,71 +171,39 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
           <li>Min. deposit $50</li>
           <li>Support Telegram</li>
         </ul>
-        <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank" rel="noopener" class="btn btn-primary">Klaim Gratis</a>
+        <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank" rel="noopener" class="btn btn-primary" onclick="goIB(event)">Klaim Gratis</a>
       </div>
-
-      <!-- 1 MONTH -->
       <div class="price-card">
         <div class="name">Sewa 1 Bulan</div>
         <div class="price">$20<small>/bln</small></div>
-        <ul>
-          <li>Bebas pilih broker</li>
-          <li>Lisensi aktif 30 hari</li>
-          <li>Update EA gratis</li>
-          <li>Support Telegram</li>
-        </ul>
+        <ul><li>Bebas pilih broker</li><li>Lisensi aktif 30 hari</li><li>Update EA gratis</li><li>Support Telegram</li></ul>
         <a href="#contact" class="btn btn-outline">Pilih Paket</a>
       </div>
-
-      <!-- 3 MONTH -->
       <div class="price-card">
         <div class="name">Sewa 3 Bulan</div>
         <div class="price">$50<small>/3bln</small></div>
-        <ul>
-          <li>Bebas pilih broker</li>
-          <li>Lisensi aktif 90 hari</li>
-          <li>Update EA gratis</li>
-          <li>Priority support</li>
-        </ul>
+        <ul><li>Bebas pilih broker</li><li>Lisensi aktif 90 hari</li><li>Update EA gratis</li><li>Priority support</li></ul>
         <a href="#contact" class="btn btn-outline">Pilih Paket</a>
       </div>
-
-      <!-- 1 YEAR -->
       <div class="price-card">
         <div class="name">Sewa 1 Tahun</div>
         <div class="price">$100<small>/thn</small></div>
-        <ul>
-          <li>Bebas pilih broker</li>
-          <li>Lisensi aktif 365 hari</li>
-          <li>Update EA gratis</li>
-          <li>Priority support</li>
-        </ul>
+        <ul><li>Bebas pilih broker</li><li>Lisensi aktif 365 hari</li><li>Update EA gratis</li><li>Priority support</li></ul>
         <a href="#contact" class="btn btn-outline">Pilih Paket</a>
       </div>
-
-      <!-- LIFETIME -->
       <div class="price-card">
         <div class="name">Lifetime</div>
         <div class="price">$300<small>/sekali</small></div>
-        <ul>
-          <li>Bebas pilih broker</li>
-          <li>Lisensi seumur hidup</li>
-          <li>Update EA selamanya</li>
-          <li>VIP support</li>
-        </ul>
+        <ul><li>Bebas pilih broker</li><li>Lisensi seumur hidup</li><li>Update EA selamanya</li><li>VIP support</li></ul>
         <a href="#contact" class="btn btn-outline">Pilih Paket</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
 <section>
   <div class="container">
-    <div class="sec-head">
-      <div class="kicker">Kenapa SKYTRADE?</div>
-      <h2>Bukan EA Biasa</h2>
-    </div>
+    <div class="sec-head"><div class="kicker">Kenapa SKYTRADE?</div><h2>Bukan EA Biasa</h2></div>
     <div class="feat-grid">
       <div class="feat"><div class="ic">🧮</div><h4>Pair Arbitrage</h4><p>Manfaatkan selisih harga Futures & Metals. Bukan tebak arah, tapi probabilitas.</p></div>
       <div class="feat"><div class="ic">📊</div><h4>Z-Score Engine</h4><p>Deteksi otomatis saat spread melebar ekstrem, lalu entry.</p></div>
@@ -287,13 +215,9 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
   </div>
 </section>
 
-<!-- FAQ -->
 <section id="faq" style="background:var(--bg2)">
   <div class="container">
-    <div class="sec-head">
-      <div class="kicker">FAQ</div>
-      <h2>Pertanyaan Umum</h2>
-    </div>
+    <div class="sec-head"><div class="kicker">FAQ</div><h2>Pertanyaan Umum</h2></div>
     <div class="faq-item"><div class="faq-q">Benar EA-nya gratis?</div><div class="faq-a">Ya, gratis 1 bulan penuh. Syaratnya: daftar akun TradingPro lewat link resmi kami, masukkan kode IB <strong>102425</strong>, dan deposit minimal $50.</div></div>
     <div class="faq-item"><div class="faq-q">Kenapa harus pakai TradingPro?</div><div class="faq-a">Kami dapat komisi dari broker sebagai IB, jadi bisa bagi EA gratis ke user. Kamu tetap bebas trading, broker tetap legal, semua untung.</div></div>
     <div class="faq-item"><div class="faq-q">Kalau sudah punya akun TradingPro?</div><div class="faq-a">Bisa hubungi admin via Telegram untuk cek apakah akun lama bisa di-link ke kode IB kami.</div></div>
@@ -303,21 +227,17 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
   </div>
 </section>
 
-<!-- DISCLAIMER -->
 <section>
   <div class="container">
-    <div class="disclaimer">
-      <strong>⚠️ DISCLAIMER:</strong> Trading CFD dan forex melibatkan risiko tinggi dan dapat menyebabkan kehilangan seluruh modal. SKYTRADE adalah <strong>alat bantu analisis</strong>, bukan jaminan profit. Performa masa lalu tidak menjamin hasil di masa depan. Selalu uji strategi di akun demo sebelum menggunakan dana riil, dan gunakan hanya uang yang siap kamu relakan. Bukan ajakan finansial.
-    </div>
+    <div class="disclaimer"><strong>⚠️ DISCLAIMER:</strong> Trading CFD dan forex melibatkan risiko tinggi dan dapat menyebabkan kehilangan seluruh modal. SKYTRADE adalah <strong>alat bantu analisis</strong>, bukan jaminan profit. Performa masa lalu tidak menjamin hasil di masa depan. Selalu uji strategi di akun demo sebelum menggunakan dana riil, dan gunakan hanya uang yang siap kamu relakan. Bukan ajakan finansial.</div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer id="contact">
   <div class="container">
     <div class="social">
-      <a href="https://t.me/jab_az" target="_blank">📩 Telegram Admin</a>
-      <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank">🏦 Daftar TradingPro</a>
+      <a href="https://t.me/jab_az" target="_blank" rel="noopener">📩 Telegram Admin</a>
+      <a href="https://secure.tradingpro-id.com/links/go/22618" target="_blank" rel="noopener" onclick="goIB(event)">🏦 Daftar TradingPro</a>
     </div>
     <p>© 2026 SKYTRADE. All rights reserved.</p>
     <p style="margin-top:6px;font-size:12px">Kode IB: <strong style="color:var(--gold)">102425</strong> · Minimal Deposit: <strong style="color:var(--gold)">$50</strong></p>
@@ -325,14 +245,28 @@ footer .social a{color:var(--cyan);text-decoration:none;font-weight:600}
 </footer>
 
 <script>
-function copyIB(){
-  navigator.clipboard.writeText("102425").then(()=>{
-    const b=document.querySelector('.copy');b.textContent="✓ Tersalin!";
-    setTimeout(()=>b.textContent="📋 Copy Kode",2000);
-  });
+var IB_LINK = "https://secure.tradingpro-id.com/links/go/22618";
+function goIB(e){
+  if(e){ e.preventDefault(); }
+  var w = window.open(IB_LINK, "_blank");
+  if(!w){ location.href = IB_LINK; } // fallback kalau popup diblokir
+  return false;
 }
-document.querySelectorAll('.faq-q').forEach(q=>{
-  q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+function copyIB(){
+  var code = "102425";
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done);
+  } else {
+    var t=document.createElement("textarea");t.value=code;document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");}catch(err){}document.body.removeChild(t);done();
+  }
+  function done(){
+    var b=document.querySelector('.copy'); if(!b)return;
+    b.textContent="✓ Tersalin!"; setTimeout(function(){b.textContent="📋 Copy Kode";},2000);
+  }
+}
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){ q.parentElement.classList.toggle('open'); });
 });
 </script>
 </body>
